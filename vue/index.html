@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+
+  <script>
+    var vm = new Vue({
+      el: "#app",
+      data() {
+        return {
+          a: 1,
+          b: 2,
+        };
+      },
+    });
+
+    console.log(vm.a);
+    vm.b = 3;
+
+    function Vue(options) {
+      var _data = options.data();
+      var _this = this;
+
+      for (var key in _data) {
+        (function (k) {
+          Object.defineProperty(_this, k, {
+            get: function () {
+              console.log("GET " + k);
+              return _data[k];
+            },
+            set: function (newVal) {
+              console.log("SET " + k);
+              _data[k] = newVal;
+            },
+          });
+        })(key);
+      }
+      // this._init(options);
+    }
+  </script>
+</html>
