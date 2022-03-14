@@ -1,5 +1,5 @@
 function simplePoller(queryFn, callback) {
-  let wait = 1000;
+  let wait = 1500;
 
   function poll() {
     if (queryFn()) {
@@ -12,7 +12,8 @@ function simplePoller(queryFn, callback) {
       wait = wait * 1.5;
     }
   }
-  poll();
+
+  setTimeout(poll, 1000);
 }
 function queryFn() {
   return Math.random() > 0.5;
