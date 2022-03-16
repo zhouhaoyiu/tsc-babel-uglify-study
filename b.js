@@ -24,3 +24,31 @@ function callback() {
 }
 simplePoller(queryFn, callback);
 
+const prizeList = [{
+  prizeID: "2412dwe",//唯一标识
+  count: 1,
+  name: "奖励1"
+}, {
+  prizeID: 'fsd2344',
+  count: 1,
+  name: "奖励2"
+}, {
+  prizeID: "2412dwe",
+  count: 2,
+  name: "奖励1"
+}]
+
+// 合并相同prizeId的奖励
+function prizeListArr(arr){
+  let _arr = [];
+  arr.forEach(i => {
+    let ele = _arr.find(e => e.prizeID === i.prizeID);
+    if(ele){
+      ele.count += i.count;
+    }else{
+      _arr.push(i);
+    }
+  });
+  return _arr;
+}
+console.log(prizeListArr(prizeList))
