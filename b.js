@@ -51,10 +51,10 @@
 //   });
 //   return _arr;
 // }
- // console.log(prizeListArr(prizeList))
+// console.log(prizeListArr(prizeList))
 
 arr = '[\"https://image.irealcare.com/images/shopping/护心[计划]_01.jpg\",\"https://image.irealcare.com/images/shopping/护心计划_02.jpg\"]'
-let ee = arr.replace("'","").slice(1,-1)
+let ee = arr.replace("'", "").slice(1, -1)
 ff = ee.split(',')
 // function getUrl(string) {
 //   let arr = string.split(',');
@@ -107,3 +107,15 @@ function compileEvents(stage, events) {
   }
   return _arr;
 }
+
+
+// 监听ctrl长按
+
+// document.addEventListener('keydown', function (e) {
+//   if (e.keyCode === 17) {
+//     console.log('ctrl')
+//   }
+// })
+
+const a = 79
+console.log(a.toString(9))
